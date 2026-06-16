@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purple Açai — Mais que Açaí. Uma experiência Purple.</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239D4EDD'/%3E%3Cstop offset='1' stop-color='%23FF4FD8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================================
+     0. RESET & VARIÁVEIS
+  ============================================================ */
+    :root {
+      --dark: #2E0854;
+      --dark-deep: #1B0633;
+      --purple: #6A0DAD;
+      --neon: #9D4EDD;
+      --pink: #FF4FD8;
+      --pink-soft: #FF8AE2;
+      --white: #FFFFFF;
+      --ink: #F5EBFF;
+      --muted: rgba(245, 235, 255, 0.65);
+      --muted-soft: rgba(245, 235, 255, 0.45);
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-strong: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --ease: cubic-bezier(.16, .84, .44, 1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, var(--dark-deep) 0%, var(--dark) 45%, #240a47 100%);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ::selection {
+      background: var(--pink);
+      color: var(--dark-deep);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pink-soft);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ============================================================
+     1. AMBIENTE / GLOWS DE FUNDO
+  ============================================================ */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-ambient span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .35;
+    }
+
+    .bg-ambient .g1 {
+      width: 520px;
+      height: 520px;
+      background: var(--purple);
+      top: -180px;
+      left: -120px;
+    }
+
+    .bg-ambient .g2 {
+      width: 480px;
+      height: 480px;
+      background: var(--pink);
+      top: 30%;
+      right: -200px;
+      opacity: .22;
+    }
+
+    .bg-ambient .g3 {
+      width: 600px;
+      height: 600px;
+      background: var(--neon);
+      bottom: -260px;
+      left: 10%;
+      opacity: .25;
+    }
+
+    /* ============================================================
+     2. UTILITÁRIOS
+  ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      position: relative;
+      padding: 110px 0;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--neon));
+      box-shadow: 0 0 12px var(--pink);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      color: var(--white);
+    }
+
+    .section-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+
+    .section-head.center .section-text {
+      margin: 0 auto;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--neon) 50%, var(--pink-soft) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* botões */
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: .01em;
+      padding: 16px 32px;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: var(--dark-deep);
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-soft) 50%, var(--neon) 100%);
+      box-shadow: 0 8px 30px -8px rgba(255, 79, 216, .65), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .55), transparent);
+      transform: skewX(-20deg);
+      transition: left .7s var(--ease);
+    }
+
+    .btn-primary:hover::after {
+      left: 125%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px -8px rgba(255, 79, 216, .8), 0 0 0 1px rgba(255, 255, 255, .12) inset;
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px) scale(.99);
+    }
+
+    .btn-ghost {
+      color: var(--white);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      background: var(--glass-strong);
+      border-color: rgba(255, 255, 255, .3);
+      transform: translateY(-3px);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* glass card base */
+    .glass {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger>* {
+      transition-delay: var(--d, 0s);
+    }
+
+    /* ============================================================
+     3. NAVBAR
+  ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: padding .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      padding: 12px 0;
+      background: rgba(27, 6, 51, .65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--neon), var(--pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px -6px rgba(255, 79, 216, .6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .35);
+      top: -10%;
+      left: -10%;
+      filter: blur(2px);
+    }
+
+    .logo-mark span {
+      font-size: 18px;
+      color: #fff;
+      z-index: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .3s var(--ease);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--neon));
+      transition: width .35s var(--ease);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-cta .btn-primary {
+      padding: 12px 26px;
+      font-size: 14px;
+    }
+
+    /* hamburguer */
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle span {
+      width: 18px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .35s var(--ease), opacity .35s var(--ease);
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(86vw, 380px);
+      background: linear-gradient(160deg, rgba(46, 8, 84, .97), rgba(27, 6, 51, .98));
+      backdrop-filter: blur(20px);
+      border-left: 1px solid var(--glass-border);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 34px;
+      padding: 40px;
+      transform: translateX(100%);
+      transition: transform .5s var(--ease);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .mobile-menu .btn {
+      margin-top: 10px;
+    }
+
+    /* ============================================================
+     4. HERO
+  ============================================================ */
+    .hero {
+      position: relative;
+      padding: 170px 0 120px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats div strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .hero-stats div span {
+      font-size: 13px;
+      color: var(--muted-soft);
+      letter-spacing: .04em;
+    }
+
+    /* ----- visual / bowl signature ----- */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px dashed rgba(255, 255, 255, .14);
+      border-radius: 50%;
+      animation: spin 38s linear infinite;
+    }
+
+    .orbit-ring.r2 {
+      inset: 9%;
+      border-style: solid;
+      border-color: rgba(157, 78, 221, .18);
+      animation-duration: 26s;
+      animation-direction: reverse;
+    }
+
+    .orbit-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34px;
+      height: 34px;
+      margin: -17px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 0 22px -2px rgba(157, 78, 221, .7);
+    }
+
+    .orbit-ring .orbit-item {
+      animation: counter-spin 38s linear infinite;
+    }
+
+    .orbit-ring.r2 .orbit-item {
+      animation: counter-spin 26s linear infinite reverse;
+    }
+
+    .orbit-item.i1 {
+      transform: rotate(0deg) translateX(250px);
+      background: linear-gradient(135deg, #FF4FD8, #FF8AE2);
+    }
+
+    .orbit-item.i2 {
+      transform: rotate(72deg) translateX(250px);
+      background: linear-gradient(135deg, #9D4EDD, #6A0DAD);
+    }
+
+    .orbit-item.i3 {
+      transform: rotate(144deg) translateX(250px);
+      background: linear-gradient(135deg, #FFD24D, #FFB23E);
+    }
+
+    .orbit-item.i4 {
+      transform: rotate(216deg) translateX(250px);
+      background: linear-gradient(135deg, #7CFFB2, #37D67A);
+    }
+
+    .orbit-item.i5 {
+      transform: rotate(288deg) translateX(250px);
+      background: linear-gradient(135deg, #FF7A7A, #FF4F8B);
+    }
+
+    .orbit-ring.r2 .orbit-item.i1 {
+      transform: rotate(40deg) translateX(218px);
+      width: 18px;
+      height: 18px;
+      margin: -9px;
+      background: #fff;
+      opacity: .85;
+    }
+
+    .orbit-ring.r2 .orbit-item.i2 {
+      transform: rotate(150deg) translateX(218px);
+      width: 14px;
+      height: 14px;
+      margin: -7px;
+      background: var(--pink-soft);
+    }
+
+    .orbit-ring.r2 .orbit-item.i3 {
+      transform: rotate(260deg) translateX(218px);
+      width: 22px;
+      height: 22px;
+      margin: -11px;
+      background: var(--neon);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes counter-spin {
+      to {
+        transform: rotate(-360deg) translateX(250px);
+      }
+    }
+
+    /* bowl */
+    .bowl-visual {
+      position: relative;
+      width: 62%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #C792FF 0%, #9D4EDD 28%, #6A0DAD 58%, #38095f 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, .08),
+        0 0 70px -10px rgba(157, 78, 221, .7),
+        0 30px 60px -25px rgba(0, 0, 0, .6),
+        inset 0 -22px 50px rgba(0, 0, 0, .35),
+        inset 0 18px 40px rgba(255, 255, 255, .18);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    .bowl-visual::before {
+      content: '';
+      position: absolute;
+      top: 8%;
+      left: 14%;
+      width: 46%;
+      height: 22%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .22);
+      filter: blur(6px);
+      transform: rotate(-18deg);
+    }
+
+    .topping {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .topping.strawberry {
+      width: 17%;
+      height: 17%;
+      top: 14%;
+      left: 22%;
+      background: radial-gradient(circle at 35% 35%, #FF8FAE, #FF3D6E 70%);
+      box-shadow: inset -2px -2px 6px rgba(0, 0, 0, .25);
+    }
+
+    .topping.banana {
+      width: 24%;
+      height: 13%;
+      top: 30%;
+      right: 14%;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #FFF3B0, #FFD24D);
+      transform: rotate(-12deg);
+      box-shadow: inset -2px -2px 6px rgba(0, 0, 0, .15);
+    }
+
+    .topping.kiwi {
+      width: 18%;
+      height: 18%;
+      bottom: 20%;
+      left: 16%;
+      background: radial-gradient(circle, #fff 0 14%, #BFEA46 16% 75%, #8FC93A 78%);
+      box-shadow: inset -2px -2px 6px rgba(0, 0, 0, .2);
+    }
+
+    .topping.kiwi::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle 2.5px at 50% 18%, #5a3a12 95%, transparent 100%),
+        radial-gradient(circle 2.5px at 70% 35%, #5a3a12 95%, transparent 100%),
+        radial-gradient(circle 2.5px at 30% 38%, #5a3a12 95%, transparent 100%),
+        radial-gradient(circle 2.5px at 50% 55%, #5a3a12 95%, transparent 100%),
+        radial-gradient(circle 2.5px at 68% 68%, #5a3a12 95%, transparent 100%),
+        radial-gradient(circle 2.5px at 32% 70%, #5a3a12 95%, transparent 100%);
+      border-radius: 50%;
+    }
+
+    .topping.granola {
+      width: 30%;
+      height: 18%;
+      bottom: 10%;
+      right: 10%;
+      border-radius: 40% 60% 50% 50%;
+      background:
+        radial-gradient(circle 3px at 20% 30%, #8a5a2c 90%, transparent 92%),
+        radial-gradient(circle 4px at 45% 60%, #b07b3f 90%, transparent 92%),
+        radial-gradient(circle 3px at 70% 25%, #8a5a2c 90%, transparent 92%),
+        radial-gradient(circle 4px at 80% 65%, #c79356 90%, transparent 92%),
+        radial-gradient(circle 3px at 35% 80%, #8a5a2c 90%, transparent 92%),
+        linear-gradient(135deg, rgba(214, 168, 109, .35), rgba(214, 168, 109, .05));
+    }
+
+    .topping.blueberry {
+      width: 9%;
+      height: 9%;
+      top: 42%;
+      left: 10%;
+      background: radial-gradient(circle at 35% 35%, #8aa6ff, #3b4fb8 75%);
+      box-shadow: 14px 6px 0 -2px #5163d4, -6px 16px 0 -3px #6f86ee;
+    }
+
+    .topping.mint {
+      width: 14%;
+      height: 14%;
+      top: 8%;
+      right: 24%;
+      background: linear-gradient(135deg, #9be8b0, #3fae6a);
+      border-radius: 0% 60% 60% 60%;
+      transform: rotate(20deg);
+    }
+
+    .drizzle {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .drizzle svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .glow-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+    }
+
+    .glow-blob.b1 {
+      width: 260px;
+      height: 260px;
+      background: var(--pink);
+      opacity: .35;
+      top: -10%;
+      right: 0%;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .glow-blob.b2 {
+      width: 220px;
+      height: 220px;
+      background: var(--neon);
+      opacity: .3;
+      bottom: 0;
+      left: 0;
+      animation: float 11s ease-in-out infinite reverse;
+    }
+
+    /* particles flutuantes */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -10%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-soft), var(--neon));
+      opacity: .55;
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: .6;
+      }
+
+      50% {
+        transform: translateY(-50vh) translateX(20px) scale(1.15);
+      }
+
+      90% {
+        opacity: .4;
+      }
+
+      100% {
+        transform: translateY(-105vh) translateX(-10px) scale(.9);
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+     5. PRODUTOS
+  ============================================================ */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(157, 78, 221, .5);
+      box-shadow: 0 24px 60px -20px rgba(157, 78, 221, .5);
+    }
+
+    .product-card .bowl-visual {
+      width: 78%;
+      margin: 4px auto 26px;
+      transition: transform .6s var(--ease);
+    }
+
+    .product-card:hover .bowl-visual {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .product-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .product-card .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      background: rgba(255, 79, 216, .12);
+      border: 1px solid rgba(255, 79, 216, .25);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+
+    .product-card p.desc {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 22px;
+      min-height: 48px;
+    }
+
+    .product-card .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .product-card .price {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .product-card .price small {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--muted-soft);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* ============================================================
+     6. DIFERENCIAIS
+  ============================================================ */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .diff-card {
+      padding: 32px 26px;
+      text-align: left;
+      transition: transform .5s var(--ease), border-color .5s var(--ease);
+    }
+
+    .diff-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 79, 216, .4);
+    }
+
+    .diff-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(157, 78, 221, .35), rgba(255, 79, 216, .25));
+      border: 1px solid rgba(255, 255, 255, .12);
+      margin-bottom: 22px;
+      color: var(--white);
+    }
+
+    .diff-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .diff-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .diff-card p {
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+
+
+    /* ============================================================
+     8. DEPOIMENTOS
+  ============================================================ */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testi-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform .5s var(--ease);
+    }
+
+    .testi-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .stars svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--pink-soft);
+    }
+
+    .testi-card p.quote {
+      font-size: 1rem;
+      color: var(--ink);
+      flex-grow: 1;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon), var(--pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testi-author div strong {
+      display: block;
+      font-size: .95rem;
+      color: var(--white);
+    }
+
+    .testi-author div span {
+      font-size: .82rem;
+      color: var(--muted-soft);
+    }
+
+    /* ============================================================
+     9. CTA FINAL
+  ============================================================ */
+    .cta-final {
+      position: relative;
+      margin: 0 24px;
+      border-radius: 36px;
+      overflow: hidden;
+      padding: 100px 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 79, 216, .35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(157, 78, 221, .45), transparent 50%),
+        linear-gradient(160deg, #4a0e85, #1B0633 80%);
+      border: 1px solid var(--glass-border);
+    }
+
+    .cta-final h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      max-width: 760px;
+      margin: 0 auto 18px;
+      line-height: 1.2;
+    }
+
+    .cta-final p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      font-size: 1.05rem;
+    }
+
+    .cta-final .btn-primary {
+      font-size: 17px;
+      padding: 20px 44px;
+    }
+
+      .hero-showcase{
+    position:relative;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-acai{
+    width:100%;
+    max-width:520px;
+    height:650px;
+
+    object-fit:cover;
+
+    border-radius:40px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        0 0 80px rgba(168,85,247,.25);
+
+    animation:floatHero 6s ease-in-out infinite;
+}
+
+.floating-card{
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:16px 20px;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    min-width:240px;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.25);
+}
+
+.floating-card strong{
+    display:block;
+    color:white;
+    margin-bottom:4px;
+}
+
+.floating-card p{
+    color:rgba(255,255,255,.75);
+    font-size:.9rem;
+}
+
+.card-icon{
+    font-size:1.8rem;
+}
+
+.card-top{
+    top:60px;
+    left:-40px;
+}
+
+.card-bottom{
+    right:-40px;
+    bottom:80px;
+}
+
+@keyframes floatHero{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+    /* ============================================================
+     10. FOOTER
+  ============================================================ */
+    .footer {
+      position: relative;
+      padding: 80px 0 30px;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 50px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: .92rem;
+      max-width: 320px;
+      margin: 18px 0 24px;
+    }
+
+    .footer h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      font-size: .92rem;
+      color: var(--muted);
+      transition: color .3s var(--ease), padding-left .3s var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--pink-soft);
+      padding-left: 4px;
+    }
+
+    .footer-contact li {
+      display: flex;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .footer-contact svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--pink-soft);
+      margin-top: 2px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-row a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--white);
+      transition: transform .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+    }
+
+    .social-row a:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, var(--neon), var(--pink));
+      border-color: transparent;
+    }
+
+    .social-row svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .85rem;
+      color: var(--muted-soft);
+    }
+
+
+    .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:24px;
+    min-height:280px;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.25);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.gallery-item.tall{
+    min-height:420px;
+}
+
+.gallery-item:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.35),
+        0 0 30px rgba(168,85,247,.25);
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+
+    transition:
+        transform .8s ease,
+        filter .8s ease;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:flex-end;
+
+    padding:24px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.85) 0%,
+            rgba(0,0,0,.45) 35%,
+            transparent 70%
+        );
+}
+
+.overlay span{
+    color:#fff;
+
+    font-size:1rem;
+    font-weight:600;
+    line-height:1.4;
+
+    max-width:90%;
+}
+
+    /* ============================================================
+     11. RESPONSIVO
+  ============================================================ */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .diff-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 860px) {
+
+      .nav-links,
+      .nav-cta .btn-primary {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin: 0 auto 36px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        order: -1;
+        max-width: 380px;
+        margin-bottom: 20px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .diff-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .cta-final {
+        padding: 70px 24px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .diff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(2.2rem, 9vw, 3rem);
+      }
+
+      .hero-stats {
+        gap: 28px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-final {
+        margin: 0 12px;
+        border-radius: 24px;
+      }
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* MOBILE SAFETY */
+@media (max-width: 860px) {
+
+  * {
+    min-width: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-acai {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item,
+  .gallery-item.tall {
+    min-height: 250px;
+    height: 250px;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testi-grid,
+  .products-grid,
+  .diff-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-inner {
+    gap: 40px;
+  }
+
+  section {
+    overflow: hidden;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- Glows ambientes fixos -->
+  <div class="bg-ambient">
+    <span class="g1"></span>
+    <span class="g2"></span>
+    <span class="g3"></span>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">
+        <span class="logo-mark"><span>P</span></span>
+        Purple Açai
+      </a>
+
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Purple%20Bowl."
+          class="btn btn-primary" target="_blank" rel="noopener">
+          Peça Agora
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MENU MOBILE ============ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio">Início</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Purple%20Bowl."
+      class="btn btn-primary btn-block" target="_blank" rel="noopener">
+      Peça Agora
+    </a>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="particles" id="heroParticles"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Açaí Premium · Feito pra você</span>
+          <h1>Mais que Açaí.<br>Uma experiência <span class="text-gradient">Purple</span>.</h1>
+          <p>Açaís artesanais preparados com ingredientes selecionados e combinações irresistíveis — pensados para quem
+            não aceita o comum.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Purple%20Bowl."
+              class="btn btn-primary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.62 1.45 5.18L2 22l5.06-1.53a9.9 9.9 0 0 0 4.98 1.33h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7C17.18 3.03 14.69 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.94.95-3.02-.2-.31a8.16 8.16 0 0 1-1.27-4.43c0-4.53 3.69-8.21 8.22-8.21 2.19 0 4.25.86 5.8 2.42a8.13 8.13 0 0 1 2.4 5.8c0 4.53-3.69 8.21-8.21 8.21zm4.5-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.16-.29.18-.54.06-1.46-.73-2.42-1.3-3.38-2.95-.26-.44.26-.41.74-1.37.08-.16.04-.3-.03-.42-.08-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.16 0-.42.06-.64.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.13.16 1.74 2.66 4.22 3.62 2.07.81 2.49.66 2.95.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.23-.16-.49-.28z" />
+              </svg>
+              Peça Agora
+            </a>
+            <a href="#cardapio" class="btn btn-ghost">Ver Cardápio</a>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>+15</strong><span>Combinações exclusivas</span></div>
+            <div><strong>4.9★</strong><span>Avaliação dos clientes</span></div>
+            <div><strong>~20min</strong><span>Tempo médio de entrega</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <!-- se der errado, voltar atras dps -->
+<div class="hero-showcase">
+
+    <img
+        class="hero-acai"
+        src="https://images.pexels.com/photos/20203704/pexels-photo-20203704.jpeg?_gl=1*1rwvmch*_ga*MTIwNjA3NDQ1LjE3ODE1NjE5ODY.*_ga_8JE65Q40S6*czE3ODE1NjE5ODUkbzEkZzEkdDE3ODE1NjQ2NTIkajUyJGwwJGgw"
+        alt="Purple Açai Premium">
+
+    <div class="floating-card card-top">
+        <span class="card-icon">🍓</span>
+        <div>
+            <strong>Ingredientes Frescos</strong>
+            <p>Frutas selecionadas diariamente</p>
+        </div>
+    </div>
+
+    <div class="floating-card card-bottom">
+        <span class="card-icon">⚡</span>
+        <div>
+            <strong>Entrega Rápida</strong>
+            <p>Peça online em poucos minutos</p>
+        </div>
+    </div>
+
+</div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUTOS EM DESTAQUE ============ -->
+    <section class="section products" id="cardapio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cardápio</span>
+          <h2 class="section-title">Sabores que viram <span class="text-gradient">experiência</span></h2>
+          <p class="section-text">Cada bowl é montado à mão, com frutas selecionadas e coberturas que elevam o açaí a
+            outro nível.</p>
+        </div>
+
+        <div class="products-grid">
+
+          <!-- Produto 1 -->
+          <article class="glass product-card reveal">
+            <span class="tag">Mais pedido</span>
+            <img class="product-image" src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg"
+              alt="Purple Supreme">
+            <h3>Purple Supreme</h3>
+            <p class="desc">Açaí, morango, banana, leite condensado e paçoca crocante.</p>
+            <div class="price-row">
+              <span class="price">R$ 24,90</span>
+              <small>500ml</small>
+            </div>
+            <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20pedir%20o%20Purple%20Supreme%20%F0%9F%8D%93"
+              class="btn btn-primary btn-block" target="_blank" rel="noopener">Pedir</a>
+          </article>
+
+          <!-- Produto 2 -->
+          <article class="glass product-card reveal" style="--d:.1s">
+            <span class="tag">Edição especial</span>
+            <img class="product-image"
+              src="https://images.pexels.com/photos/29737129/pexels-photo-29737129.jpeg?_gl=1*1srhyzd*_ga*MTIwNjA3NDQ1LjE3ODE1NjE5ODY.*_ga_8JE65Q40S6*czE3ODE1NjE5ODUkbzEkZzEkdDE3ODE1NjM2MjYkajI2JGwwJGgw"
+              alt="Purple Supreme">
+            <h3>Galaxy Mix</h3>
+            <p class="desc">Açaí, kiwi fresco, granola premium e fio de mel puro.</p>
+            <div class="price-row">
+              <span class="price">R$ 27,90</span>
+              <small>500ml</small>
+            </div>
+            <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20pedir%20o%20Galaxy%20Mix%20%F0%9F%8C%8C"
+              class="btn btn-primary btn-block" target="_blank" rel="noopener">Pedir</a>
+          </article>
+
+          <!-- Produto 3 -->
+          <article class="glass product-card reveal" style="--d:.2s">
+            <span class="tag">Fit & proteico</span>
+            <img class="product-image"
+              src="https://images.pexels.com/photos/8230032/pexels-photo-8230032.jpeg?_gl=1*nx66tc*_ga*MTIwNjA3NDQ1LjE3ODE1NjE5ODY.*_ga_8JE65Q40S6*czE3ODE1NjE5ODUkbzEkZzEkdDE3ODE1NjM3OTEkajIzJGwwJGgw"
+              alt="Power Bowl">
+            <h3>Power Bowl</h3>
+            <p class="desc">Açaí proteico com whey, banana e pasta de amendoim.</p>
+            <div class="price-row">
+              <span class="price">R$ 29,90</span>
+              <small>500ml</small>
+            </div>
+            <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20pedir%20o%20Power%20Bowl%20%F0%9F%92%AA"
+              class="btn btn-primary btn-block" target="_blank" rel="noopener">Pedir</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section class="section diferenciais" id="diferenciais">
+      <div class="container">
+        <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+          <span class="eyebrow">Por que Purple Açai</span>
+          <h2 class="section-title">Feito com cuidado, <span class="text-gradient">do início ao fim</span></h2>
+          <p class="section-text">Cada detalhe foi pensado para transformar um simples açaí em uma experiência premium.
+          </p>
+        </div>
+
+        <div class="diff-grid">
+          <div class="glass diff-card reveal">
+            <div class="diff-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <h3>Ingredientes frescos</h3>
+            <p>Frutas selecionadas diariamente e açaí puro, sem misturas ou conservantes.</p>
+          </div>
+
+          <div class="glass diff-card reveal" style="--d:.1s">
+            <div class="diff-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
+              </svg>
+            </div>
+            <h3>Entrega rápida</h3>
+            <p>Pedido feito, bowl pronto. Logística otimizada para chegar fresquinho até você.</p>
+          </div>
+
+          <div class="glass diff-card reveal" style="--d:.2s">
+            <div class="diff-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m12 3-1.9 4.6L5 9l4.1 3.4L8 17l4-2.7L16 17l-1.1-4.6L19 9l-5.1-1.4Z" />
+                <path d="M5 19h.01M19 5h.01" />
+              </svg>
+            </div>
+            <h3>Combinações exclusivas</h3>
+            <p>Receitas autorais, criadas para equilibrar sabor, textura e visual.</p>
+          </div>
+
+          <div class="glass diff-card reveal" style="--d:.3s">
+            <div class="diff-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+            </div>
+            <h3>Atendimento de qualidade</h3>
+            <p>Time pronto pra te ajudar a montar o bowl perfeito, do pedido à entrega.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <section class="section galeria" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Galeria</span>
+          <h2 class="section-title">Um vislumbre do <span class="text-gradient">universo Purple</span></h2>
+          <p class="section-text">Texturas, cores e combinações que mostram por que cada bowl é uma pequena obra de
+            arte.</p>
+        </div>
+
+        <div class="gallery-grid">
+
+          <div class="gallery-item tall reveal">
+            <img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg" alt="Açaí">
+            <div class="overlay"><span>Açaí cremoso 100% puro</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg" alt="Frutas">
+            <div class="overlay"><span>Mix de frutas frescas</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg" alt="Granola">
+            <div class="overlay"><span>Granola premium crocante</span></div>
+          </div>
+
+          <div class="gallery-item tall reveal">
+            <img src="https://images.pexels.com/photos/89778/strawberries-frisch-ripe-sweet-89778.jpeg" alt="Morango">
+            <div class="overlay"><span>Toque especial de morango</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg" alt="Bowl">
+            <div class="overlay"><span>Vista de cima do Purple Açai</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/11094181/pexels-photo-11094181.jpeg?_gl=1*3llrr1*_ga*MTIwNjA3NDQ1LjE3ODE1NjE5ODY.*_ga_8JE65Q40S6*czE3ODE1NjE5ODUkbzEkZzEkdDE3ODE1NjQxNDAkajMkbDAkaDA." alt="Galaxy Mix">
+            <div class="overlay"><span>Combinação Galaxy Mix</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/29173451/pexels-photo-29173451.jpeg?_gl=1*1vet6yn*_ga*MTIwNjA3NDQ1LjE3ODE1NjE5ODY.*_ga_8JE65Q40S6*czE3ODE1NjE5ODUkbzEkZzEkdDE3ODE1NjQwODQkajU5JGwwJGgw alt="Kiwi">
+            <div class="overlay"><span>Kiwi fresquinho fatiado</span></div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://images.pexels.com/photos/1028599/pexels-photo-1028599.jpeg" alt="Mel">
+            <div class="overlay"><span>Cobertura com fio de mel</span></div>
+          </div>
+
+        </div>
+
+        <!-- ============ DEPOIMENTOS ============ -->
+        <section class="section depoimentos" id="depoimentos">
+          <div class="container">
+            <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+              <span class="eyebrow">Depoimentos</span>
+              <h2 class="section-title">Quem provou, <span class="text-gradient">vira fã</span></h2>
+              <p class="section-text">Histórias reais de quem já fez do Purple Açai parte da rotina.</p>
+            </div>
+
+            <div class="testi-grid">
+              <div class="glass testi-card reveal">
+                <div class="stars">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                </div>
+                <p class="quote">"Melhor açaí que já provei. Atendimento impecável e a embalagem chega impecável
+                  também!"</p>
+                <div class="testi-author">
+                  <div class="testi-avatar">M</div>
+                  <div><strong>Camila Andrade</strong><span>Cliente desde 2024</span></div>
+                </div>
+              </div>
+
+              <div class="glass testi-card reveal" style="--d:.1s">
+                <div class="stars">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                </div>
+                <p class="quote">"O Galaxy Mix é simplesmente outro nível. Parece que foi feito num restaurante chique,
+                  mas chega em casa em 20 minutos."</p>
+                <div class="testi-author">
+                  <div class="testi-avatar">L</div>
+                  <div><strong>Lucas Ferreira</strong><span>Cliente frequente</span></div>
+                </div>
+              </div>
+
+              <div class="glass testi-card reveal" style="--d:.2s">
+                <div class="stars">
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                  <svg viewBox="0 0 20 20">
+                    <path d="M10 1l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L10 14.9 4.5 17.8l1.2-6.1L1.2 7.4l6.2-.8L10 1z" />
+                  </svg>
+                </div>
+                <p class="quote">"O Power Bowl virou meu pós-treino favorito. Sabor incrível e dá pra sentir que é feito
+                  com carinho."</p>
+                <div class="testi-author">
+                  <div class="testi-avatar">B</div>
+                  <div><strong>Beatriz Andrade</strong><span>Cliente fitness</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CTA FINAL ============ -->
+        <section class="cta-final reveal">
+          <div class="particles" id="ctaParticles"></div>
+          <span class="eyebrow" style="justify-content:center; width:100%;">Vamos nessa?</span>
+          <h2>Seu próximo açaí favorito está a apenas <span class="text-gradient">um clique</span>.</h2>
+          <p>Monte seu Açai, escolha as coberturas e receba em casa em poucos minutos. É só chamar no WhatsApp.</p>
+          <a href="https://wa.me/5538999998877?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Purple%20Bowl."
+            class="btn btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.62 1.45 5.18L2 22l5.06-1.53a9.9 9.9 0 0 0 4.98 1.33h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7C17.18 3.03 14.69 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.94.95-3.02-.2-.31a8.16 8.16 0 0 1-1.27-4.43c0-4.53 3.69-8.21 8.22-8.21 2.19 0 4.25.86 5.8 2.42a8.13 8.13 0 0 1 2.4 5.8c0 4.53-3.69 8.21-8.21 8.21zm4.5-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.16-.29.18-.54.06-1.46-.73-2.42-1.3-3.38-2.95-.26-.44.26-.41.74-1.37.08-.16.04-.3-.03-.42-.08-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.16 0-.42.06-.64.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.13.16 1.74 2.66 4.22 3.62 2.07.81 2.49.66 2.95.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.23-.16-.49-.28z" />
+            </svg>
+            Pedir pelo WhatsApp
+          </a>
+        </section>
+
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="logo">
+            <span class="logo-mark"><span>P</span></span>
+            Purple Açai
+          </a>
+          <p>Açaís artesanais, ingredientes selecionados e combinações exclusivas — feitos pra transformar seu dia.</p>
+          <div class="social-row">
+            <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5538999998877" aria-label="WhatsApp" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.62 1.45 5.18L2 22l5.06-1.53a9.9 9.9 0 0 0 4.98 1.33h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7C17.18 3.03 14.69 2 12.04 2z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="TikTok" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M16 8.5a4.5 4.5 0 0 1-4.5-4.5H9v12.2a2.6 2.6 0 1 1-2-2.53" />
+                <path d="M11.5 8.5v6.7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-block">
+          <h4>Contato</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Rua das Estrelas, 123 — Ibituruna, Montes Claros - MG</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              <span>Seg a Dom · 11h às 23h</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.97.36 1.93.68 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.92.32 1.88.55 2.85.68A2 2 0 0 1 22 16.92Z" />
+              </svg>
+              <span>(38) 99999-8877</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Purple Açai. Todos os direitos reservados.</span>
+        <span>Feito com 💜 e muito açaí.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // NAVBAR: efeito ao rolar
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ============================================================
+    // MENU MOBILE
+    // ============================================================
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ============================================================
+    // SCROLL REVEAL
+    // ============================================================
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ============================================================
+    // PARTÍCULAS FLUTUANTES
+    // ============================================================
+    function createParticles(containerId, count) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.classList.add('particle');
+        const size = Math.random() * 10 + 4;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 12 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 12) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    createParticles('heroParticles', 22);
+    createParticles('ctaParticles', 18);
+
+    // ============================================================
+    // ANO ATUAL NO RODAPÉ
+    // ============================================================
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>
